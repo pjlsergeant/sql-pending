@@ -49,8 +49,12 @@ Run it as a different user from your agent, or the agent can just read the
 credentials itself.
 
 A plugin does the actual connecting. There are examples for MySQL and MariaDB
-(PHP) and SQLite (Python), or you can write your own. Plugins have to check
-they've reached the server you named before they send the agent's SQL.
+(PHP) and SQLite (Python). Plugins have to check they've reached the server
+you named before they send the agent's SQL.
+
+**Very few connectors are shipped. You're expected to
+[write your own](docs/PLUGINS.md), and to think carefully about how it gets
+its credentials.** sql-pending only really thinks about SQL for now.
 
 `WRITE`, `DDL`, `NO WHERE` and a few other things get flagged before you
 approve. Treat the flags as a hint: they come from scanning the SQL the way
@@ -60,12 +64,6 @@ SQL might have run, you and the agent both get told that.
 More: [running it for real](docs/OPERATING.md),
 [connecting an agent](docs/AGENT-GUIDE.md),
 [writing a plugin](docs/PLUGINS.md), [the full spec](SPEC.md).
-
-## What's missing
-
-- There are very few built-in connectors: the two example plugins are it. For
-  anything else, you're expected to [write your own](docs/PLUGINS.md).
-- It only really thinks about SQL for now.
 
 ## Install
 
