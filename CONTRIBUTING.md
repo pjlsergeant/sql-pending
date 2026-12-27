@@ -1,5 +1,9 @@
 # Contributing
 
+Bug reports and feature requests are welcome in the
+[issues](https://github.com/pjlsergeant/sql-pending/issues). I'm not taking
+pull requests. The rest of this is for working on the code.
+
 ```sh
 git clone https://github.com/pjlsergeant/sql-pending
 cd sql-pending

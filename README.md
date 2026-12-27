@@ -45,6 +45,17 @@ Run it and you see the result. The agent doesn't, yet:
 
 Press `s` and the agent gets the rows.
 
+## Why
+
+Agents are much more useful when they have access to the database, but what
+kind of insane person gives their agent access to a database?
+
+A read-only user doesn't fix it. The agent can still exfiltrate anything it
+can read, and a dumb enough `SELECT` can bring the whole thing down. So I
+want to see each query before it runs, and the results before they go
+anywhere. I use it with Claude, but anything that can run a command or make
+an HTTPS request will work.
+
 ## How it works
 
 sql-pending is a terminal app that's also an HTTPS server. Agents send it
@@ -87,6 +98,12 @@ Also:
   Use a database user that can't write.
 - SQL and full results stay on disk in the instance directory until you delete
   them.
+
+## What's missing
+
+- There are very few built-in connectors: the two example plugins are it. For
+  anything else, you're expected to [write your own](docs/PLUGINS.md).
+- It only really thinks about SQL for now.
 
 ## Install
 
@@ -198,8 +215,10 @@ To clean up, quit with `q` and delete `~/sql-pending-demo`.
 
 ## Contributing
 
-Bugs go in the [issues](https://github.com/pjlsergeant/sql-pending/issues).
-[CONTRIBUTING.md](CONTRIBUTING.md) has the tests and how releases work.
+Bug reports and feature requests are welcome in the
+[issues](https://github.com/pjlsergeant/sql-pending/issues). I'm not taking
+pull requests. If you're hacking on your own copy,
+[CONTRIBUTING.md](CONTRIBUTING.md) has the build and tests.
 
 ## Licence
 
