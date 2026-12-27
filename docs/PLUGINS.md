@@ -13,7 +13,7 @@ README). Start there unless you need something else.
 
 ```toml
 [targets.replica-app]
-# … description, color, confirm, read_only, expect: see the main README
+# … description, color, confirm, read_only, expect: see OPERATING.md
 transport = "exec"
 
 [targets.replica-app.exec]

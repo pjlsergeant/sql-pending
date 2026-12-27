@@ -28,7 +28,7 @@ for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64; do
     exit 1
   fi
 
-  git archive HEAD README.md LICENSE SPEC.md docs examples | tar -x -C "$dir"
+  git archive HEAD README.md CONTRIBUTING.md LICENSE SPEC.md docs examples | tar -x -C "$dir"
   find "$dir/examples" -name '*_test.go' -delete
 
   # The licences of everything compiled in ask for their text to come along.
