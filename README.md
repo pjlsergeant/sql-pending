@@ -92,86 +92,14 @@ go install github.com/pjlsergeant/sql-pending/cmd/sql-pending@latest
 
 ## Try it
 
-This runs everything as one user on one machine with a throwaway SQLite file,
-so it isn't secure. It's just for trying it out.
-
-If you unpacked a release, work in its directory and skip this bit:
+From a checkout or an unpacked release, with Python 3.11 or later:
 
 ```sh
-git clone https://github.com/pjlsergeant/sql-pending
-cd sql-pending
-go build -o sql-pending ./cmd/sql-pending
+examples/sqlite/demo.sh
 ```
 
-Make a small database, and an instance with one target that uses it:
-
-```sh
-mkdir -p ~/sql-pending-demo
-python3 - ~/sql-pending-demo/demo.db <<'EOF'
-import sqlite3, sys
-sqlite3.connect(sys.argv[1]).executescript("""
-  CREATE TABLE orders (id INTEGER PRIMARY KEY, status TEXT);
-  INSERT INTO orders (status) VALUES ('open'), ('open'), ('shipped');
-""")
-EOF
-
-db="$(cd ~/sql-pending-demo && pwd -P)/demo.db"
-cat > ~/sql-pending-demo/config.toml <<EOF
-listen = "127.0.0.1:8443"
-
-[targets.demo]
-description = "Demo orders"
-color = "green"
-confirm = "key"
-read_only = true
-transport = "exec"
-
-[targets.demo.expect]
-host = "$(hostname)"
-port = 1
-user = "$(id -un)"
-schema = "$db"
-
-[targets.demo.exec]
-command = ["$PWD/examples/sqlite/runner.py"]
-
-[targets.demo.exec.params]
-database = "$db"
-EOF
-
-./sql-pending --home ~/sql-pending-demo
-```
-
-Leave that running. In a second terminal, same directory, pretend to be the
-agent:
-
-```sh
-export "$(./sql-pending keygen)"
-export SQL_PENDING_AGENT=~/sql-pending-demo/agent
-export SQL_PENDING_SERVER=127.0.0.1:8443
-export SQL_PENDING_SERVER_KEY="$(./sql-pending --home ~/sql-pending-demo fingerprint | head -n 1)"
-./sql-pending connect --name demo-agent
-```
-
-A pairing request turns up in the first terminal:
-
-1. `enter` opens it. Check the fingerprint matches the one `connect` printed.
-2. `p` to pair, then `tab` to the target, `space` to allow it and `d` to make
-   it the default.
-3. `enter` to finish.
-
-Now ask for something:
-
-```sh
-./sql-pending ask --table --why "How many orders are open?" \
-  -e "SELECT status, COUNT(*) AS n FROM orders GROUP BY status"
-```
-
-Back in the first terminal, `enter` opens the request, `r` then `y` runs it,
-and `s` sends the rows to the agent straight away. If `ask` gives up waiting,
-run it again. It picks up the same request.
-
-To clean up, quit with `q` and delete `~/sql-pending-demo`.
+That starts sql-pending on a throwaway SQLite database, and tells you what to
+run in a second terminal to play the agent. It's all deleted when you quit.
 
 ## Contributing
 

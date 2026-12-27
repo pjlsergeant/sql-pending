@@ -1,7 +1,7 @@
 # Running sql-pending
 
 How to set up an instance, for the person who approves the requests. The
-[README](../README.md#try-it) has a walkthrough to try first.
+[README](../README.md#try-it) has a demo to try first.
 
 ## Starting it
 

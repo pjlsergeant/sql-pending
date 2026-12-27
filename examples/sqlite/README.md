@@ -2,7 +2,7 @@
 
 Runs approved SQL on a SQLite file. It needs Python 3.11 or later and nothing
 else, which makes it handy for trying sql-pending without a database server.
-The [main README](../../README.md#try-it) has a walkthrough that uses it.
+`demo.sh` in this directory starts a demo that uses it.
 
 `/path/to/sql-pending` below stands for your checkout of this repository.
 
