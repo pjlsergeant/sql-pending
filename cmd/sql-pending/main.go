@@ -2,6 +2,7 @@
 //
 //	sql-pending [--home DIR]               run the instance (TUI + HTTPS API)
 //	sql-pending [--home DIR] fingerprint   print the server key, for agents to pin
+//	sql-pending version                    print the version
 //	sql-pending keygen|connect|whoami|targets|ask|result|withdraw …
 //	                                       the agent's side (see internal/client)
 package main
@@ -13,6 +14,7 @@ import (
 	"net"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 
 	tea "github.com/charmbracelet/bubbletea"
 
@@ -47,14 +49,29 @@ func defaultHome() string {
 	return filepath.Join(home, "sql-pending")
 }
 
+// version is what Go stamped into the binary: the tag for a release or
+// "go install …@v1.2.3", a pseudo-version for a build from a checkout.
+func version() string {
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" {
+		return info.Main.Version
+	}
+	return "(unknown)"
+}
+
 func run() error {
 	homeFlag := flag.String("home", defaultHome(), "instance directory (or set SQL_PENDING_HOME)")
 	flag.Usage = func() {
-		fmt.Fprintf(os.Stderr, "usage: sql-pending [--home DIR] [fingerprint]\n\n")
+		fmt.Fprintf(os.Stderr, "usage: sql-pending [--home DIR] [fingerprint]\n       sql-pending version\n\n")
 		flag.PrintDefaults()
 		fmt.Fprint(os.Stderr, "\n"+client.Usage)
 	}
+	showVersion := flag.Bool("version", false, "print the version")
 	flag.Parse()
+	// Before the store: asking for the version must not create an instance.
+	if *showVersion || flag.Arg(0) == "version" {
+		fmt.Println("sql-pending", version())
+		return nil
+	}
 	home, err := filepath.Abs(*homeFlag)
 	if err != nil {
 		return err

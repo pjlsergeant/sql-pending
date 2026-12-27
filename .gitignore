@@ -1,3 +1,5 @@
 # The binary, and an agent's open requests and keys.
 /sql-pending
 sql-pending-agent/
+# Release archives, from scripts/build-release.sh.
+/dist/

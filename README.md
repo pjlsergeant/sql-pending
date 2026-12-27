@@ -48,11 +48,31 @@ sql-pending is only a gate if it is the agent's only way to the database.
 ## Requirements
 
 - Linux or macOS. It doesn't build on Windows.
-- Go 1.27.5 or later to build it. Go 1.21 and later fetch that version by
-  themselves.
+- Go 1.27.5 or later, only if you build it yourself. Go 1.21 and later
+  fetch that version by themselves.
 - A terminal of at least 60 columns by 16 rows.
 - Whatever your plugin needs: Python 3.11 for the SQLite example, PHP 8.1
   with mysqli for the MySQL one.
+
+## Install
+
+Download the archive for your system from the
+[releases page](https://github.com/pjlsergeant/sql-pending/releases), check
+it against `checksums.txt`, and unpack it. It holds the `sql-pending`
+binary, the documentation and the example plugins.
+
+The macOS binaries aren't notarized. If macOS refuses to open one you
+downloaded with a browser, clear the mark the browser left:
+`xattr -d com.apple.quarantine sql-pending`.
+
+Or build the latest release with Go. This installs only the binary, so get
+the example plugins from an archive or a checkout:
+
+```sh
+go install github.com/pjlsergeant/sql-pending/cmd/sql-pending@latest
+```
+
+`sql-pending version` prints what you have.
 
 ## Try it
 
@@ -64,6 +84,8 @@ git clone https://github.com/pjlsergeant/sql-pending
 cd sql-pending
 go build -o sql-pending ./cmd/sql-pending
 ```
+
+Or unpack a release and work in its directory instead.
 
 Make a small database, and an instance with one target that uses it:
 
@@ -253,6 +275,17 @@ integration/run-docker.sh           # the MySQL plugin against MySQL 8.4 + a PHP
 already on your machine. Use it only with a server you don't mind changing:
 as root, it creates a database and users with a well-known password, and
 drops them at the end. It stops if any of them already exist.
+
+## Releasing
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The tag starts the release workflow: it runs all the tests, then
+`scripts/build-release.sh`, and publishes the archives. A tag with a hyphen,
+such as `v0.2.0-rc1`, becomes a pre-release.
 
 ## Licence
 
