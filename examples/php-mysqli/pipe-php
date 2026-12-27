@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# pipe-php [--with HOOK.php]... COMMAND [ARG]...
+#
+# Reads an sql-pending request on stdin, builds one PHP script from it, the
+# HOOK files and runner.php, and pipes that script to COMMAND, which must run
+# php reading its script from stdin: "php", "ssh host php", "docker exec -i c
+# php" and so on. Nothing is written to disk on either side.
+#
+# A HOOK file is ordinary PHP that starts with <?php and has no closing ?>
+# and no declare(); it typically defines sqlp_credentials(array $params): array.
+set -eu # no pipefail: the exit status must be COMMAND's (php's), not cat's
+here=$(cd "$(dirname "$0")" && pwd)
+
+hooks=()
+while [[ ${1-} == --with ]]; do
+	[[ $# -ge 2 && -r $2 ]] || { echo "pipe-php: --with needs a readable file" >&2; exit 64; }
+	hooks+=("$2")
+	shift 2
+done
+[[ $# -ge 1 ]] || { echo "usage: pipe-php [--with HOOK.php]... COMMAND [ARG]..." >&2; exit 64; }
+
+req=$(base64 | tr -d '\n')
+{
+	printf "<?php const SQLP_REQUEST_B64 = '%s';\n?>" "$req"
+	for h in ${hooks[@]+"${hooks[@]}"}; do
+		cat "$h"
+		printf '\n?>'
+	done
+	cat "$here/runner.php"
+} | exec "$@"

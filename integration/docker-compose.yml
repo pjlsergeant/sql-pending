@@ -1,0 +1,23 @@
+# Integration setup: MySQL 8.4 and a PHP container for the example plugin.
+#   integration/run-docker.sh
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysql", "-uroot", "-proot", "-e", "SELECT 1 FROM sqlp_test.samples LIMIT 1"]
+      interval: 2s
+      retries: 60
+  php:
+    build: ./php
+    command: ["sleep", "infinity"]
+    volumes:
+      - ../examples/php-mysqli:/plugin:ro
+    environment:
+      SQLP_IT_PASSWORD: sqlp_rw_pw
+    depends_on:
+      mysql:
+        condition: service_healthy
