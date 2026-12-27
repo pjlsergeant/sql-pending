@@ -45,6 +45,9 @@ Agents pin the server's key too, so they know they're talking to you. It
 listens on localhost by default, which works well over an SSH tunnel when the
 agent is on another machine. The database side can go over SSH as well.
 
+Run it as a different user from your agent, or the agent can just read the
+credentials itself.
+
 A plugin does the actual connecting. There are examples for MySQL and MariaDB
 (PHP) and SQLite (Python), or you can write your own. Plugins have to check
 they've reached the server you named before they send the agent's SQL.
