@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 460" width="700" height="460" role="img" aria-label="sql-pending asking for approval: demo-agent wants to count open orders on the demo target">
+<title>sql-pending asking for approval: demo-agent wants to count open orders on the demo target</title>
+<rect width="100%" height="100%" rx="8" fill="#0f131b"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace" font-size="14">
+<rect x="14" y="32" width="672" height="18" fill="#2b3345"/>
+<rect x="89.6" y="104" width="4.2" height="18" fill="#00875f"/>
+<rect x="89.6" y="122" width="50.4" height="18" fill="#243a5e"/>
+<rect x="30.8" y="158" width="638.4" height="18" fill="#1c2030"/>
+<rect x="30.8" y="176" width="638.4" height="18" fill="#1c2030"/>
+<rect x="22.4" y="428" width="25.2" height="18" fill="#3a4358"/>
+<rect x="106.4" y="428" width="25.2" height="18" fill="#3a4358"/>
+<rect x="215.6" y="428" width="25.2" height="18" fill="#3a4358"/>
+<rect x="333.2" y="428" width="42" height="18" fill="#3a4358"/>
+<text x="22.4" y="27" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#8b93a8" xml:space="preserve">‹ tasks</text>
+<text x="627.2" y="27" textLength="50.4" lengthAdjust="spacingAndGlyphs" fill="#8b93a8" xml:space="preserve">1 of 1</text>
+<text x="22.4" y="45" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#ffffff" font-weight="bold" xml:space="preserve">APPROVE</text>
+<text x="602" y="45" textLength="75.6" lengthAdjust="spacingAndGlyphs" fill="#8b93a8" xml:space="preserve">READ-ONLY</text>
+<text x="22.4" y="81" textLength="42" lengthAdjust="spacingAndGlyphs" fill="#8b93a8" xml:space="preserve">Agent</text>
+<text x="89.6" y="81" textLength="84" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" font-weight="bold" xml:space="preserve">demo-agent</text>
+<text x="22.4" y="99" textLength="50.4" lengthAdjust="spacingAndGlyphs" fill="#8b93a8" xml:space="preserve">Reason</text>
+<text x="89.6" y="99" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#8b93a8" xml:space="preserve">“</text>
+<text x="98" y="99" textLength="210" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" xml:space="preserve">How many orders are open?</text>
+<text x="308" y="99" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#8b93a8" xml:space="preserve">”</text>
+<text x="22.4" y="117" textLength="50.4" lengthAdjust="spacingAndGlyphs" fill="#8b93a8" xml:space="preserve">Target</text>
+<text x="106.4" y="117" textLength="33.6" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" font-weight="bold" xml:space="preserve">demo</text>
+<text x="22.4" y="135" textLength="42" lengthAdjust="spacingAndGlyphs" fill="#8b93a8" xml:space="preserve">Flags</text>
+<text x="98" y="135" textLength="33.6" lengthAdjust="spacingAndGlyphs" fill="#a9c8ff" font-weight="bold" xml:space="preserve">READ</text>
+<text x="39.2" y="171" textLength="25.2" lengthAdjust="spacingAndGlyphs" fill="#8b93a8" xml:space="preserve">SQL</text>
+<text x="39.2" y="189" textLength="50.4" lengthAdjust="spacingAndGlyphs" fill="#8fc1ff" font-weight="bold" xml:space="preserve">SELECT</text>
+<text x="98" y="189" textLength="142.8" lengthAdjust="spacingAndGlyphs" fill="#dfe3ec" xml:space="preserve">status, COUNT(*) </text>
+<text x="240.8" y="189" textLength="16.8" lengthAdjust="spacingAndGlyphs" fill="#8fc1ff" font-weight="bold" xml:space="preserve">AS</text>
+<text x="266" y="189" textLength="16.8" lengthAdjust="spacingAndGlyphs" fill="#dfe3ec" xml:space="preserve">n </text>
+<text x="282.8" y="189" textLength="33.6" lengthAdjust="spacingAndGlyphs" fill="#8fc1ff" font-weight="bold" xml:space="preserve">FROM</text>
+<text x="324.8" y="189" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#dfe3ec" xml:space="preserve">orders </text>
+<text x="383.6" y="189" textLength="42" lengthAdjust="spacingAndGlyphs" fill="#8fc1ff" font-weight="bold" xml:space="preserve">GROUP</text>
+<text x="434" y="189" textLength="16.8" lengthAdjust="spacingAndGlyphs" fill="#8fc1ff" font-weight="bold" xml:space="preserve">BY</text>
+<text x="459.2" y="189" textLength="50.4" lengthAdjust="spacingAndGlyphs" fill="#dfe3ec" xml:space="preserve">status</text>
+<text x="30.8" y="441" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#ffffff" font-weight="bold" xml:space="preserve">r</text>
+<text x="56" y="441" textLength="25.2" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" xml:space="preserve">Run</text>
+<text x="114.8" y="441" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#ffffff" font-weight="bold" xml:space="preserve">x</text>
+<text x="140" y="441" textLength="50.4" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" xml:space="preserve">Reject</text>
+<text x="224" y="441" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#ffffff" font-weight="bold" xml:space="preserve">i</text>
+<text x="249.2" y="441" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" xml:space="preserve">details</text>
+<text x="341.6" y="441" textLength="25.2" lengthAdjust="spacingAndGlyphs" fill="#ffffff" font-weight="bold" xml:space="preserve">esc</text>
+<text x="383.6" y="441" textLength="33.6" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" xml:space="preserve">back</text>
+</g>
+</svg>

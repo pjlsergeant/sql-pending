@@ -13,35 +13,11 @@ $ sql-pending ask --table --why "How many orders are open?" \
 
 You get this:
 
-```text
- APPROVE                                                         READ-ONLY
-
- Agent   demo-agent
- Reason  “How many orders are open?”
- Target  ▌ demo
- Flags    READ
-
-   SQL
-   SELECT status, COUNT(*) AS n FROM orders GROUP BY status
-
-  r  Run    x  Reject    i  details    esc  back
-```
+![sql-pending asking for approval: the agent, its reason, the target, a READ flag and the SQL, with keys to run or reject it](docs/img/request.svg)
 
 Optionally examine the output before returning it to the agent:
 
-```text
- ✓ 2 rows
-
-   ROWS
-   status    n
-   ───────────
-   open      2
-   shipped   1
-
- ● not sent to demo-agent yet
-
-  s  Share rows    o  Outcome only    e  export    i  details    esc  later
-```
+![The result: two rows, not yet sent to the agent, with keys to share the rows or only the outcome](docs/img/result.svg)
 
 Press `s` and the agent gets the rows.
 
@@ -62,6 +38,12 @@ sql-pending is a terminal app that's also an HTTPS server. Agents send it
 requests, using the same binary or plain `curl`. You pair each agent once and
 pick which targets (databases) it can ask for. It only sees their names and
 descriptions.
+
+Each agent has its own key and proves who it is on every connection (mutual
+TLS), so you know which one is asking, and it can only fetch its own results.
+Agents pin the server's key too, so they know they're talking to you. It
+listens on localhost by default, which works well over an SSH tunnel when the
+agent is on another machine. The database side can go over SSH as well.
 
 A plugin does the actual connecting. There are examples for MySQL and MariaDB
 (PHP) and SQLite (Python), or you can write your own. Plugins have to check

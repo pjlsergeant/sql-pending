@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 460" width="700" height="460" role="img" aria-label="The result of the approved query, two rows, not yet sent to the agent">
+<title>The result of the approved query, two rows, not yet sent to the agent</title>
+<rect width="100%" height="100%" rx="8" fill="#0f131b"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace" font-size="14">
+<rect x="14" y="32" width="672" height="18" fill="#2b3345"/>
+<rect x="22.4" y="32" width="4.2" height="18" fill="#00875f"/>
+<rect x="30.8" y="104" width="638.4" height="18" fill="#1c2030"/>
+<rect x="30.8" y="122" width="638.4" height="18" fill="#1c2030"/>
+<rect x="30.8" y="140" width="638.4" height="18" fill="#1c2030"/>
+<rect x="39.2" y="149" width="92.4" height="1" fill="#dfe3ec"/>
+<rect x="30.8" y="158" width="638.4" height="18" fill="#1c2030"/>
+<rect x="30.8" y="176" width="638.4" height="18" fill="#1c2030"/>
+<rect x="22.4" y="428" width="25.2" height="18" fill="#3a4358"/>
+<rect x="165.2" y="428" width="25.2" height="18" fill="#3a4358"/>
+<rect x="324.8" y="428" width="25.2" height="18" fill="#3a4358"/>
+<rect x="434" y="428" width="25.2" height="18" fill="#3a4358"/>
+<rect x="551.6" y="428" width="42" height="18" fill="#3a4358"/>
+<text x="22.4" y="27" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#8b93a8" xml:space="preserve">‹ tasks</text>
+<text x="627.2" y="27" textLength="50.4" lengthAdjust="spacingAndGlyphs" fill="#8b93a8" xml:space="preserve">1 of 1</text>
+<text x="39.2" y="45" textLength="33.6" lengthAdjust="spacingAndGlyphs" fill="#ffffff" font-weight="bold" xml:space="preserve">demo</text>
+<text x="576.8" y="45" textLength="100.8" lengthAdjust="spacingAndGlyphs" fill="#ffffff" xml:space="preserve">ran in 0.03s</text>
+<text x="22.4" y="81" textLength="16.8" lengthAdjust="spacingAndGlyphs" fill="#7fdc9a" xml:space="preserve">✓ </text>
+<text x="39.2" y="81" textLength="50.4" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" font-weight="bold" xml:space="preserve">2 rows</text>
+<text x="39.2" y="117" textLength="33.6" lengthAdjust="spacingAndGlyphs" fill="#8b93a8" xml:space="preserve">ROWS</text>
+<text x="39.2" y="135" textLength="50.4" lengthAdjust="spacingAndGlyphs" fill="#dfe3ec" xml:space="preserve">status</text>
+<text x="123.2" y="135" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#dfe3ec" xml:space="preserve">n</text>
+<text x="39.2" y="171" textLength="33.6" lengthAdjust="spacingAndGlyphs" fill="#dfe3ec" xml:space="preserve">open</text>
+<text x="123.2" y="171" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#dfe3ec" xml:space="preserve">2</text>
+<text x="39.2" y="189" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#dfe3ec" xml:space="preserve">shipped</text>
+<text x="123.2" y="189" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#dfe3ec" xml:space="preserve">1</text>
+<text x="22.4" y="225" textLength="16.8" lengthAdjust="spacingAndGlyphs" fill="#f0a04b" xml:space="preserve">● </text>
+<text x="39.2" y="225" textLength="100.8" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" xml:space="preserve">not sent to </text>
+<text x="140" y="225" textLength="84" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" font-weight="bold" xml:space="preserve">demo-agent</text>
+<text x="232.4" y="225" textLength="25.2" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" xml:space="preserve">yet</text>
+<text x="30.8" y="441" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#ffffff" font-weight="bold" xml:space="preserve">s</text>
+<text x="56" y="441" textLength="84" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" xml:space="preserve">Share rows</text>
+<text x="173.6" y="441" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#ffffff" font-weight="bold" xml:space="preserve">o</text>
+<text x="198.8" y="441" textLength="100.8" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" xml:space="preserve">Outcome only</text>
+<text x="333.2" y="441" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#ffffff" font-weight="bold" xml:space="preserve">e</text>
+<text x="358.4" y="441" textLength="50.4" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" xml:space="preserve">export</text>
+<text x="442.4" y="441" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#ffffff" font-weight="bold" xml:space="preserve">i</text>
+<text x="467.6" y="441" textLength="58.8" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" xml:space="preserve">details</text>
+<text x="560" y="441" textLength="25.2" lengthAdjust="spacingAndGlyphs" fill="#ffffff" font-weight="bold" xml:space="preserve">esc</text>
+<text x="602" y="441" textLength="42" lengthAdjust="spacingAndGlyphs" fill="#d5dae4" xml:space="preserve">later</text>
+</g>
+</svg>
