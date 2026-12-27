@@ -1,9 +1,7 @@
 # Running sql-pending
 
 How to set up an instance, for the person who approves the requests. The
-[README](../README.md) has a walkthrough to try first, and the
-[security model](../README.md#security-model), which matters more than
-anything here.
+[README](../README.md#try-it) has a walkthrough to try first.
 
 ## Starting it
 

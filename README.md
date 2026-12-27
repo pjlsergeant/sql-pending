@@ -58,29 +58,6 @@ More: [running it for real](docs/OPERATING.md),
 [connecting an agent](docs/AGENT-GUIDE.md),
 [writing a plugin](docs/PLUGINS.md), [the full spec](SPEC.md).
 
-## Security model
-
-This only works if it's the agent's only way to the database. Don't give the
-agent database credentials, or any other route in.
-
-**Don't run the agent as the same user as sql-pending.** That user can read
-the saved results, the credentials your plugins use, and any SSH agent they
-connect through. An agent with a shell there can skip the approval, or read
-results you didn't share. Use another user, another machine, or a container or
-VM without those files.
-
-Also:
-
-- Anyone who can reach the port can ask to pair. Compare the full fingerprint
-  with one you got from whoever runs the agent, and not through sql-pending.
-- It listens on `127.0.0.1` unless you change `listen`. For a remote agent, use
-  an SSH tunnel or a private network rather than opening the port to everyone.
-  Once your agents are paired, `pairing = false` turns unknown keys away.
-- `read_only` on a target is a read-only session, and SQL can get around it.
-  Use a database user that can't write.
-- SQL and full results stay on disk in the instance directory until you delete
-  them.
-
 ## What's missing
 
 - There are very few built-in connectors: the two example plugins are it. For
