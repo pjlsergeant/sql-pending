@@ -27,7 +27,7 @@ You get this:
   r  Run    x  Reject    i  details    esc  back
 ```
 
-Run it and you see the result. The agent doesn't, yet:
+Optionally examine the output before returning it to the agent:
 
 ```text
  ✓ 2 rows
