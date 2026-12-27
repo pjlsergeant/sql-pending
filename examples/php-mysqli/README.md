@@ -10,7 +10,11 @@ Runs SQL on MySQL or MariaDB through PHP's mysqli. It follows
   rolls it back;
 - it runs the SQL with `multi_query`, streaming rows unbuffered;
 - a watchdog process issues `KILL QUERY` at the timeout, after checking that
-  its own connection reached the same server.
+  its own connection reached the same server, and repeats it until the batch
+  has stopped. The statement it stops normally fails, which ends the batch. If
+  it returns normally instead (MySQL's `SELECT SLEEP(…)` does) or finishes
+  just before the kill, a quick statement after it can still run. The outcome
+  then says which statements completed.
 
 It needs PHP 8.1 or later, with mysqli and `proc_open`.
 

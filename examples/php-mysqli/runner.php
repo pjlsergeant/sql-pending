@@ -68,8 +68,35 @@ try {
     $k->query('KILL QUERY ' . (int) $c['thread']);
     fwrite(STDOUT, "KILLED\n");
     fwrite(STDERR, 'SQLP-WARN timeout passed or the run was cut off; sent KILL QUERY ' . (int) $c['thread'] . "\n");
+    $killed = true;
+    // KILL QUERY stops one statement. If it landed between two, or on one
+    // that returns normally when killed (SLEEP), the rest of the batch runs
+    // on: repeat it until the main script says the batch is over. Without a
+    // main script to say so, stop once the thread is gone or after 10 s.
+    $orphan = false;
+    for ($giveUp = microtime(true) + 10; !$orphan || microtime(true) < $giveUp; ) {
+        if ($orphan) {
+            usleep(250000);
+        } else {
+            $r = [$ctl];
+            $w = $e = null;
+            if (@stream_select($r, $w, $e, 0, 250000) > 0) {
+                if (fgets($ctl) === "done\n") {
+                    exit(0);
+                }
+                $orphan = true;
+                $giveUp = microtime(true) + 10;
+            }
+        }
+        $k->query('KILL QUERY ' . (int) $c['thread']);
+    }
 } catch (Throwable $e) {
-    if ($e->getCode() === 1094) {
+    if (!empty($killed)) {
+        // The first KILL was answered for above; this is a repeat.
+        if ($e->getCode() !== 1094) {
+            fwrite(STDERR, 'SQLP-WARN could not repeat KILL QUERY ' . (int) $c['thread'] . ': later statements may still be running: ' . str_replace(["\r", "\n"], ' ', $e->getMessage()) . "\n");
+        }
+    } elseif ($e->getCode() === 1094) {
         fwrite(STDOUT, "GONE\n");
     } else {
         fwrite(STDOUT, "KILL_FAILED\n");
@@ -241,7 +268,9 @@ try {
         }
     }
     try {
-        $db->query('SET SESSION MAX_EXECUTION_TIME = ' . ($timeout * 1000));
+        // A fallback for the watchdog, so later than it: a SLEEP that this
+        // limit stops returns normally, and would pass for a finished query.
+        $db->query('SET SESSION MAX_EXECUTION_TIME = ' . (($timeout + 5) * 1000));
     } catch (mysqli_sql_exception $e) {
         sqlpWarn('no MAX_EXECUTION_TIME (' . $e->getMessage() . ')');
     }
@@ -326,12 +355,13 @@ try {
     }
 
     $executed = $failure === null ? 'all' : ($done === 0 ? 'none' : 'partial');
-    if ($failure === null && $killed === 'KILLED') {
+    if ($failure === null && ($killed !== '' || $duration >= $timeout)) {
         // Some statements (SLEEP, for one) return normally when killed, and
         // the SQL may have finished just before the KILL. Either way every
-        // statement completed, which "executed" says.
+        // statement completed, which "executed" says. The same goes when the
+        // watchdog failed and MAX_EXECUTION_TIME did the stopping.
         fwrite(STDERR, 'SQLP-ERROR ' . sqlpJson([
-            'kind' => 'timeout', 'code' => 0, 'message' => 'KILL QUERY was sent at the timeout, but every statement completed; results may be incomplete',
+            'kind' => 'timeout', 'code' => 0, 'message' => 'the timeout passed, but every statement completed; results may be incomplete',
             'statement' => $done, 'executed' => $executed, 'duration' => $duration,
         ]) . "\n");
         exit(3);

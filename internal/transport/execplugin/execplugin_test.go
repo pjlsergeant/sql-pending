@@ -4,8 +4,11 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
+	"os"
 	"os/exec"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 
@@ -76,6 +79,33 @@ func TestBuildRequest(t *testing.T) {
 	if _, err := r.(*Runner).BuildRequest(transport.Request{SQL: "SELECT '\xff'", Timeout: time.Second}); err == nil {
 		t.Fatal("invalid UTF-8 accepted")
 	}
+}
+
+// TestMain doubles as setsid(1), which macOS doesn't have.
+func TestMain(m *testing.M) {
+	if os.Getenv("SQLP_TEST_SETSID") == "" {
+		os.Exit(m.Run())
+	}
+	os.Unsetenv("SQLP_TEST_SETSID")
+	path, err := exec.LookPath(os.Args[1])
+	if err == nil {
+		_, err = syscall.Setsid()
+	}
+	if err == nil {
+		err = syscall.Exec(path, os.Args[1:], os.Environ())
+	}
+	fmt.Fprintln(os.Stderr, "setsid:", err)
+	os.Exit(1)
+}
+
+// setsidFunc defines setsid for a test's sh script.
+func setsidFunc(t *testing.T) string {
+	t.Helper()
+	exe, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return "setsid() { exec env SQLP_TEST_SETSID=1 '" + exe + "' \"$@\"; }\n"
 }
 
 type memSink struct{ rows [][]transport.Value }
@@ -156,10 +186,11 @@ echo '{"type":"affected","rows":1}'
 echo 'SQLP-DONE {"statements":1,"executed":"all"}' >&2
 sleep 30 &
 exit 0`,
-		"abort, exit 4": `cat >/dev/null
+		"abort, exit 4": setsidFunc(t) + `cat >/dev/null
 echo SQLP-HELLO >&2
 echo 'SQLP-ABORTED {"code":"transport_error","message":"x"}' >&2
 setsid sleep 5 &
+sleep 0.5 # let it leave the group
 exit 4`,
 	}
 	for name, script := range scripts {
@@ -210,10 +241,11 @@ func TestUnreadStdinDoesNotDelayTheDeadline(t *testing.T) {
 	old := DrainTime
 	DrainTime = time.Second
 	defer func() { DrainTime = old }()
-	script := `echo SQLP-HELLO >&2
+	script := setsidFunc(t) + `echo SQLP-HELLO >&2
 echo 'SQLP-ABORTED {"code":"transport_error","message":"x"}' >&2
 exec 3<&0 # sh gives background jobs /dev/null as stdin, so keep the pipe on fd 3
-setsid sleep 1.5 <&3 &
+setsid sleep 2 <&3 &
+sleep 0.5 # let it leave the group
 exit 4`
 	r, _ := New("t", map[string]any{"command": []any{"sh", "-c", script}})
 	x, _ := r.Start(transport.Request{SQL: "SELECT '" + strings.Repeat("x", 200<<10) + "'", Timeout: 5 * time.Second}, &memSink{})
@@ -228,10 +260,11 @@ func TestTricklingOutputIsHeldOpen(t *testing.T) {
 	old := DrainTime
 	DrainTime = 300 * time.Millisecond
 	defer func() { DrainTime = old }()
-	script := `cat >/dev/null
+	script := setsidFunc(t) + `cat >/dev/null
 echo SQLP-HELLO >&2
 echo 'SQLP-ABORTED {"code":"transport_error","message":"x"}' >&2
-setsid sh -c 'for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do sleep 0.15; echo tick >&2; done' >/dev/null & # only stderr held
+setsid sh -c 'for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18; do sleep 0.15; echo tick >&2; done' >/dev/null & # only stderr held
+sleep 0.5 # let it leave the group
 exit 4`
 	r, _ := New("t", map[string]any{"command": []any{"sh", "-c", script}})
 	x, _ := r.Start(transport.Request{SQL: "SELECT 1", Timeout: 5 * time.Second}, &memSink{})

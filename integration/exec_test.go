@@ -246,13 +246,41 @@ func TestTimeoutIsEnforcedAndConfirmed(t *testing.T) {
 
 func TestTimeoutOfLongFirstStatementInWritableBatch(t *testing.T) {
 	o, _ := run(t, runner(t), transport.Request{
-		SQL: "SELECT SLEEP(20); UPDATE prices SET price = 0", Expect: expect(t), Timeout: 2 * time.Second,
+		// In a WHERE, a killed SLEEP is an error, as other statements are.
+		SQL: "SELECT 1 FROM prices WHERE SLEEP(20); UPDATE prices SET price = 0", Expect: expect(t), Timeout: 2 * time.Second,
 	}, nil)
-	if o.Status != transport.StatusTimeout {
+	if o.Status != transport.StatusTimeout || o.Executed != transport.ExecNone {
 		t.Fatalf("%+v\n%s", o, o.Log)
 	}
 	if scalar(t, "SELECT price FROM prices WHERE category = 'toys'") == "0" {
 		t.Fatal("the statement after the timeout ran")
+	}
+}
+
+// MySQL's SELECT SLEEP returns normally when killed, so the batch goes on:
+// each later statement must be stopped too, and what ran reported.
+func TestTimeoutWhenAStatementSurvivesTheKill(t *testing.T) {
+	r := runner(t)
+	defer run(t, r, transport.Request{SQL: "UPDATE prices SET price = 100 WHERE category = 'books'", Expect: expect(t)}, nil)
+	start := time.Now()
+	o, s := run(t, r, transport.Request{
+		SQL:    strings.Repeat("SELECT SLEEP(20); ", 6) + "UPDATE prices SET price = 7 WHERE category = 'books'",
+		Expect: expect(t), Timeout: 2 * time.Second,
+	}, nil)
+	if o.Status != transport.StatusTimeout || o.Certainty != transport.Completed {
+		t.Fatalf("%+v\n%s", o, o.Log)
+	}
+	if d := time.Since(start); d > 6*time.Second {
+		t.Fatalf("took %v: only the first statement was stopped", d)
+	}
+	want := transport.ExecNone
+	if scalar(t, "SELECT price FROM prices WHERE category = 'books'") == "7" {
+		want = transport.ExecAll
+	} else if len(s.rows) > 0 && len(s.rows[0]) > 0 { // MariaDB sends the columns before the kill
+		want = transport.ExecPartial
+	}
+	if o.Executed != want {
+		t.Fatalf("executed is %s, want %s\n%s", o.Executed, want, o.Log)
 	}
 }
 

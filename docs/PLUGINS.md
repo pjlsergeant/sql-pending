@@ -149,6 +149,8 @@ the transport log, which the approver sees in the output file.
   watchdog process), and report `timeout` only if the database confirmed the
   stop. If you can't confirm it, report `unknown`. If stopping takes a second
   connection, check that it reached the same server before you kill anything.
+  If a stop ends only the current statement, make sure the rest of a batch
+  can't run on without a limit.
 - **Say `SQLP-SENDING` honestly.** Report it before the SQL can reach the
   database, and never send `SQLP-ABORTED` after it: sql-pending ignores an
   abort that comes after `SENDING`.
